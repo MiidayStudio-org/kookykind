@@ -1,12 +1,5 @@
 import "./globals.css";
-import { Lilita_One, Plus_Jakarta_Sans } from "next/font/google";
-
-const lilita = Lilita_One({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-chunky",
-  display: "swap",
-});
+import { Plus_Jakarta_Sans, Syne } from "next/font/google";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -15,10 +8,17 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-brand",
+  display: "swap",
+});
+
 export const metadata = {
-  title: "KOOKY KIND | Cookies That Don't Follow The Recipe",
+  title: "KOOKY + KIND | Artisanal Hearth Bakehouse",
   description:
-    "We bake playful, wildly delicious cookies with molten centers and clean ingredients. Zero boring rules.",
+    "Cookies that refuse to follow the recipe. Baked in small batches with molten Belgian chocolate cores and zero artificial junk.",
   icons: {
     icon: "/favicon.svg",
     apple: "/favicon.svg",
@@ -27,8 +27,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${lilita.variable} ${plusJakarta.variable}`}>
-      <body className="bg-[#EFECE6] text-[#2C1810] font-sans antialiased selection:bg-[#F3A218] selection:text-[#2C1810]">
+    <html lang="en" className={`${plusJakarta.variable} ${syne.variable}`} suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className="bg-[#F5F5F5] text-[#141414] font-sans antialiased selection:bg-[#FF5500] selection:text-white"
+      >
         {children}
       </body>
     </html>

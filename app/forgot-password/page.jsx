@@ -24,9 +24,8 @@ export default function ForgotPasswordPage() {
   return (
     <main className="min-h-screen bg-[#F5F5F5] text-[#141414] flex flex-col justify-between px-6 py-8">
       <div className="max-w-6xl w-full mx-auto flex items-center justify-between">
-        <Link href="/" className="font-extrabold text-xl tracking-tight text-[#141414] flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5500]" />
-          <span>KOOKY + KIND</span>
+        <Link href="/" className="font-brand font-extrabold text-xl tracking-tight text-[#141414]">
+          KOOKY KIND
         </Link>
       </div>
 
