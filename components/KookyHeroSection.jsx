@@ -1,116 +1,123 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight, Flame } from "lucide-react";
-import TornPaperEdge from "@/components/TornPaperEdge";
+import Link from "next/link";
+import gsap from "gsap";
+import { ArrowRight, Play } from "lucide-react";
 
-export default function KookyHeroSection({ onAddToCart, onOpenCart }) {
+export default function KookyHeroSection() {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-stagger", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: "power3.out",
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="hero" className="relative w-full bg-[#BF3017] text-white pt-6 pb-0 overflow-hidden">
-      
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-[#D94520]/60 rounded-full blur-3xl pointer-events-none" />
+    <section
+      ref={containerRef}
+      id="hero"
+      className="relative w-full bg-[#F5F5F5] text-[#141414] overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-20"
+    >
+      {/* Massive Subtle Background Watermark */}
+      <div className="pointer-events-none select-none absolute bottom-0 left-6 right-0 text-[18vw] sm:text-[15vw] font-extrabold leading-[0.8] tracking-tighter text-[#141414]/[0.04] whitespace-nowrap">
+        Cookies
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-6 pb-20">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
-          {/* Left Column: Bold White Chunky Headline & Promo */}
-          <div className="lg:col-span-6 space-y-6 z-10">
-            
-            {/* Headline */}
-            <div className="space-y-1">
-              <h1 className="font-['Lilita_One'] text-5xl sm:text-7xl lg:text-[84px] leading-[0.95] tracking-wide text-white uppercase drop-shadow-sm">
-                Molten Choc <br />
-                Cookie
-              </h1>
+          {/* Left Column: Eyebrow + Bold Headline + Subtitle + Pill CTA */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="hero-stagger flex items-center gap-4 text-xs font-semibold text-[#141414]/65">
+              <span>Artisanal bakehouse</span>
+              <span className="w-12 h-[1px] bg-[#141414]/20" />
             </div>
 
-            {/* Promo Subtitle */}
-            <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F3A218] block">
-                WEEKEND SPECIAL DEAL • HEARTH OVEN FRESH
-              </span>
-              <div className="font-['Lilita_One'] text-2xl sm:text-3xl tracking-wide text-white flex items-center gap-2">
-                <span>Buy 3 Get 4th</span>
-                <span className="text-[#F3A218] underline decoration-4 underline-offset-4">FREE!</span>
-              </div>
-            </div>
+            <h1 className="hero-stagger text-5xl sm:text-6xl lg:text-[68px] font-extrabold leading-[1.02] tracking-tight text-[#141414]">
+              Cookies <br />
+              in motion.
+            </h1>
 
-            <p className="text-sm sm:text-base text-white/85 font-medium leading-relaxed max-w-md">
-              We hand-chop giant Belgian chocolate blocks, slow-brown cultured French butter, and bake with volcanic molten cores. Crisp craggy rims and zero boring rules.
+            <p className="hero-stagger text-sm sm:text-base text-[#141414]/65 max-w-md leading-relaxed">
+              Hand-chopped 70% Belgian chocolate, cultured French brown butter, and volcanic molten cores baked fresh daily.
             </p>
 
-            {/* Yellow / Amber Order Now Button */}
-            <div className="pt-2">
-              <a
-                href="#menu"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#F3A218] hover:bg-[#D98E12] text-[#181514] font-['Lilita_One'] text-base uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-95"
+            <div className="hero-stagger flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FF5500] hover:bg-[#E64D00] text-white text-xs sm:text-sm font-bold transition-all shadow-sm hover:scale-[1.02]"
               >
-                <span>ORDER NOW</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </a>
-            </div>
+                <span>Order fresh batch</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
+              <Link
+                href="/box-builder"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-[#141414] hover:text-white text-[#141414] text-xs sm:text-sm font-bold transition-colors border border-[#141414]/10"
+              >
+                <span>Build a box</span>
+              </Link>
+            </div>
           </div>
 
-          {/* Right Column: Floating Exploded Food Visual */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] sm:min-h-[460px]">
-            
-            {/* Main Floating Cookie / Hero Composition */}
-            <div className="relative w-full max-w-md aspect-square flex items-center justify-center">
-              
-              {/* Center giant cookie */}
-              <div className="relative w-72 h-72 sm:w-84 sm:h-84 rounded-full overflow-hidden shadow-[0_25px_50px_rgba(0,0,0,0.35)] border-4 border-white/20 z-10 transform -rotate-6 hover:rotate-0 transition-transform duration-700">
-                <Image
-                  src="/images/kooky-hero.jpg"
-                  alt="Exploded artisanal chocolate cookie with molten core"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center scale-105"
-                />
-              </div>
+          {/* Right Column: Sculptural Orange Backdrop + High-Contrast Cookie Photo + Floating Media Pill */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative h-[380px] sm:h-[460px] w-full rounded-3xl overflow-hidden bg-[#FF5500] shadow-sm">
+              {/* Vibrant orange architectural glow */}
+              <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#FF7733] blur-2xl opacity-70 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#141414]/85 via-[#141414]/25 to-transparent z-10 pointer-events-none" />
 
-              {/* Floating ingredient pieces around cookie */}
-              {/* Top flying cookie bun piece */}
-              <div className="absolute -top-6 right-6 w-28 h-28 rounded-full overflow-hidden shadow-lg border-2 border-white/30 z-20 transform rotate-12 animate-bounce duration-1000">
-                <Image
-                  src="/images/cookie-stack.jpg"
-                  alt="Crunchy craggy cookie rim"
-                  fill
-                  sizes="120px"
-                  className="object-cover"
-                />
-              </div>
+              <Image
+                src="/images/hero-molten.jpg"
+                alt="Molten Belgian chocolate hearth cookie"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center mix-blend-luminosity hover:scale-105 transition-transform duration-700"
+              />
 
-              {/* Bottom left flying molten piece */}
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 rounded-full overflow-hidden shadow-lg border-2 border-white/30 z-20 transform -rotate-12">
-                <Image
-                  src="/images/good-ingredients.jpg"
-                  alt="Belgian chocolate chunk and sea salt"
-                  fill
-                  sizes="100px"
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Floating Golden Badge */}
-              <div className="absolute top-1/2 -left-6 transform -translate-y-1/2 bg-[#F3A218] text-[#181514] font-['Lilita_One'] text-xs sm:text-sm px-4 py-2 rounded-full uppercase tracking-wider shadow-md z-30">
-                Fresh Batch Daily ✦
-              </div>
-
+              {/* Floating White Media Pill (bottom-right) */}
+              <Link
+                href="/box-builder"
+                className="absolute bottom-5 right-5 z-20 bg-white rounded-2xl p-2 pr-3 shadow-lg flex items-center gap-3 hover:scale-[1.03] transition-transform"
+              >
+                <div className="relative w-14 h-10 rounded-xl overflow-hidden bg-[#141414] flex-shrink-0">
+                  <Image
+                    src="/images/bakehouse-batch.jpg"
+                    alt="Hearth batch preview"
+                    fill
+                    sizes="60px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="text-left pr-1">
+                  <div className="text-[11px] font-bold text-[#141414] leading-tight">
+                    Custom Box Builder
+                  </div>
+                  <div className="text-[10px] font-semibold text-[#141414]/50">
+                    4 • 6 • 9 • 12 Pack
+                  </div>
+                </div>
+                <div className="w-8 h-8 rounded-full bg-[#141414] text-white flex items-center justify-center flex-shrink-0">
+                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                </div>
+              </Link>
             </div>
-
           </div>
 
         </div>
-
       </div>
-
-      {/* Torn paper bottom transition tearing into Parchment Sand (#EFECE6) */}
-      <TornPaperEdge fill="#EFECE6" direction="bottom" />
-
     </section>
   );
 }

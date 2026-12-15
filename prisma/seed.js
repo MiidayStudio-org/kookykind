@@ -68,11 +68,11 @@ async function main() {
   });
 
   const categoriesData = [
-    { name: "Molten Centers", slug: "molten-centers", description: "Volcanic liquid-core hearth cookies", imageUrl: "/images/kooky-hero.jpg", sortOrder: 1 },
-    { name: "Stuffed & Jammy", slug: "stuffed-jammy", description: "Plush marshmallow & fruit-compote cores", imageUrl: "/images/cookie-stack.jpg", sortOrder: 2 },
-    { name: "Nutty Pretzels", slug: "nutty-pretzels", description: "Sweet-salty crunch with caramelized pretzels", imageUrl: "/images/good-ingredients.jpg", sortOrder: 3 },
-    { name: "Plant & Vegan", slug: "plant-vegan", description: "100% plant-powered cultured coconut butter bakes", imageUrl: "/images/bakery-story.jpg", sortOrder: 4 },
-    { name: "Cold Sips & Dips", slug: "cold-sips-dips", description: "Nitro cold brew, farm milk & molten fudge dips", imageUrl: "/images/kooky-hero.jpg", sortOrder: 5 },
+    { name: "Molten Centers", slug: "molten-centers", description: "Volcanic liquid-core hearth cookies", imageUrl: "/images/hero-molten.jpg", sortOrder: 1 },
+    { name: "Stuffed & Jammy", slug: "stuffed-jammy", description: "Plush marshmallow & fruit-compote cores", imageUrl: "/images/matcha-melt.jpg", sortOrder: 2 },
+    { name: "Nutty Pretzels", slug: "nutty-pretzels", description: "Sweet-salty crunch with caramelized pretzels", imageUrl: "/images/caramel-pretzel.jpg", sortOrder: 3 },
+    { name: "Plant & Vegan", slug: "plant-vegan", description: "100% plant-powered cultured coconut butter bakes", imageUrl: "/images/vegan-tahini.jpg", sortOrder: 4 },
+    { name: "Cold Sips & Dips", slug: "cold-sips-dips", description: "Nitro cold brew, farm milk & molten fudge dips", imageUrl: "/images/bakehouse-batch.jpg", sortOrder: 5 },
   ];
 
   const categories = {};
@@ -106,7 +106,7 @@ async function main() {
       popularityScore: 98,
       categorySlug: "molten-centers",
       stock: 48,
-      images: ["/images/kooky-hero.jpg", "/images/cookie-stack.jpg", "/images/good-ingredients.jpg"],
+      images: ["/images/hero-molten.jpg", "/images/bakehouse-batch.jpg", "/images/triple-fudge.jpg"],
     },
     {
       name: "Matcha Marshmallow Meltdown",
@@ -128,7 +128,7 @@ async function main() {
       popularityScore: 95,
       categorySlug: "stuffed-jammy",
       stock: 36,
-      images: ["/images/cookie-stack.jpg", "/images/bakery-story.jpg"],
+      images: ["/images/matcha-melt.jpg", "/images/bakehouse-batch.jpg"],
     },
     {
       name: "Salted Caramel Pretzel Crisp",
@@ -150,7 +150,7 @@ async function main() {
       popularityScore: 90,
       categorySlug: "nutty-pretzels",
       stock: 42,
-      images: ["/images/good-ingredients.jpg", "/images/kooky-hero.jpg"],
+      images: ["/images/caramel-pretzel.jpg", "/images/hero-molten.jpg"],
     },
     {
       name: "Midnight Triple Fudge",
@@ -172,7 +172,7 @@ async function main() {
       popularityScore: 93,
       categorySlug: "molten-centers",
       stock: 30,
-      images: ["/images/bakery-story.jpg", "/images/kooky-hero.jpg"],
+      images: ["/images/triple-fudge.jpg", "/images/hero-molten.jpg"],
     },
     {
       name: "Campfire Smoked S'mores",
@@ -194,7 +194,7 @@ async function main() {
       popularityScore: 86,
       categorySlug: "stuffed-jammy",
       stock: 25,
-      images: ["/images/cookie-stack.jpg", "/images/good-ingredients.jpg"],
+      images: ["/images/matcha-melt.jpg", "/images/caramel-pretzel.jpg"],
     },
     {
       name: "Peanut Butter Lava Volcano",
@@ -216,7 +216,7 @@ async function main() {
       popularityScore: 84,
       categorySlug: "nutty-pretzels",
       stock: 28,
-      images: ["/images/good-ingredients.jpg", "/images/bakery-story.jpg"],
+      images: ["/images/caramel-pretzel.jpg", "/images/bakehouse-batch.jpg"],
     },
     {
       name: "Plant-Powered Tahini Choc",
@@ -238,7 +238,7 @@ async function main() {
       popularityScore: 82,
       categorySlug: "plant-vegan",
       stock: 32,
-      images: ["/images/bakery-story.jpg", "/images/good-ingredients.jpg"],
+      images: ["/images/vegan-tahini.jpg", "/images/bakehouse-batch.jpg"],
     },
     {
       name: "Raspberry Red Velvet Bomb",
@@ -260,7 +260,7 @@ async function main() {
       popularityScore: 88,
       categorySlug: "stuffed-jammy",
       stock: 22,
-      images: ["/images/kooky-hero.jpg", "/images/bakery-story.jpg"],
+      images: ["/images/triple-fudge.jpg", "/images/matcha-melt.jpg"],
     },
     {
       name: "Oat M*lk Nitro Cold Brew",
@@ -282,7 +282,7 @@ async function main() {
       popularityScore: 76,
       categorySlug: "cold-sips-dips",
       stock: 50,
-      images: ["/images/cookie-stack.jpg"],
+      images: ["/images/bakehouse-batch.jpg"],
     },
   ];
 

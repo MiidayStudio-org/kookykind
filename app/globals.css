@@ -1,26 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-rust-crimson: #BF3017;
-  --color-rust-crimson-dark: #9E2612;
-  --color-parchment-sand: #EFECE6;
-  --color-parchment-dark: #E2DDD3;
-  --color-amber-gold: #F3A218;
-  --color-amber-gold-hover: #D98E12;
-  --color-dark-slate: #181514;
-  --color-dark-slate-card: #221E1C;
-  --color-matcha-bento: #6E9C48;
-  --color-red-bento: #9C2A12;
+  --color-canvas: #F5F5F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EBEBEB;
+  --color-ink: #141414;
+  --color-accent: #FF5500;
+  --color-accent-hover: #E64D00;
 
-  --font-chunky: var(--font-chunky), "Lilita One", cursive, sans-serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: var(--font-brand), "Syne", sans-serif;
 }
 
 :root {
-  --bg-parchment: #EFECE6;
-  --rust: #BF3017;
-  --gold: #F3A218;
-  --slate: #181514;
+  --bg-canvas: #F5F5F5;
+  --ink: #141414;
+  --accent: #FF5500;
 }
 
 * {
@@ -29,28 +24,20 @@
 
 html {
   color-scheme: light;
-  background-color: #BF3017;
+  background-color: #F5F5F5;
 }
 
 body {
-  background-color: #EFECE6;
-  color: #2C1810;
+  background-color: #F5F5F5;
+  color: #141414;
   font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* Torn paper border visual effects */
-.torn-paper-edge-bottom {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-}
-
-.font-chunky-display {
-  font-family: var(--font-chunky), "Lilita One", cursive, sans-serif;
+.font-brand {
+  font-family: var(--font-brand), "Syne", sans-serif;
 }
 
 /* Lenis Recommended CSS */
@@ -70,8 +57,14 @@ html.lenis, html.lenis body {
   overflow: hidden;
 }
 
-/* Selection */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::selection {
-  background: #F3A218;
-  color: #181514;
+  background: #FF5500;
+  color: #FFFFFF;
 }
