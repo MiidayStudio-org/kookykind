@@ -24,11 +24,11 @@
 
 html {
   color-scheme: light;
-  background-color: #F5F5F5;
+  background-color: #FAF8F5;
 }
 
 body {
-  background-color: #F5F5F5;
+  background-color: #FAF8F5;
   color: #141414;
   font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -40,23 +40,6 @@ body {
   font-family: var(--font-brand), "Syne", sans-serif;
 }
 
-/* Lenis Recommended CSS */
-html.lenis, html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -65,6 +48,24 @@ html.lenis, html.lenis body {
 }
 
 ::selection {
-  background: #FF5500;
+  background: #6B1214;
   color: #FFFFFF;
+}
+
+@keyframes kookyMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kooky-marquee-track {
+  animation: kookyMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.kooky-marquee-track:hover {
+  animation-play-state: paused;
 }

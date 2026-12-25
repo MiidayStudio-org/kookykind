@@ -38,12 +38,25 @@ export default function BoxBuilderPage() {
   }, []);
 
   useEffect(() => {
-    refreshCart();
+    let active = true;
+    fetch("/api/cart", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (active && j) setCart(j.data);
+      })
+      .catch(() => {});
     fetch("/api/products?filter=box&limit=24")
       .then((r) => r.json())
-      .then((j) => setProducts(j.data?.products || []))
-      .finally(() => setLoading(false));
-  }, [refreshCart]);
+      .then((j) => {
+        if (active) setProducts(j.data?.products || []);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const totalSelected = Object.values(selections).reduce((s, q) => s + q, 0);
   const remainingSlots = Math.max(0, boxSize - totalSelected);

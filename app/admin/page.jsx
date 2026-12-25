@@ -59,19 +59,61 @@ export default function AdminDashboardPage() {
         const ij = (await invRes.json()).data;
         setInventory(ij?.inventory || []);
         setBatches(ij?.batches || []);
-        if (ij?.inventory?.[0]?.product?.id && !batchForm.productId) {
-          setBatchForm((f) => ({ ...f, productId: ij.inventory[0].product.id }));
+        if (ij?.inventory?.[0]?.product?.id) {
+          setBatchForm((f) => (f.productId ? f : { ...f, productId: ij.inventory[0].product.id }));
         }
       }
       if (cupRes.ok) setCoupons((await cupRes.json()).data?.coupons || []);
     } finally {
       setLoading(false);
     }
-  }, [router, batchForm.productId]);
+  }, [router]);
 
   useEffect(() => {
-    loadAdmin();
-  }, [loadAdmin]);
+    let active = true;
+    (async () => {
+      try {
+        const ovRes = await fetch("/api/admin/overview", { cache: "no-store" });
+        if (!active) return;
+        if (ovRes.status === 401 || ovRes.status === 403) {
+          router.push("/login");
+          return;
+        }
+        const ovJson = await ovRes.json();
+        if (!active) return;
+        setOverview(ovJson.data);
+
+        const [ordRes, invRes, cupRes] = await Promise.all([
+          fetch("/api/admin/orders", { cache: "no-store" }),
+          fetch("/api/admin/inventory", { cache: "no-store" }),
+          fetch("/api/admin/coupons", { cache: "no-store" }),
+        ]);
+        if (!active) return;
+        if (ordRes.ok) {
+          const ordJson = await ordRes.json();
+          if (active) setOrders(ordJson.data?.orders || []);
+        }
+        if (invRes.ok) {
+          const ij = (await invRes.json()).data;
+          if (!active) return;
+          setInventory(ij?.inventory || []);
+          setBatches(ij?.batches || []);
+          if (ij?.inventory?.[0]?.product?.id) {
+            setBatchForm((f) => (f.productId ? f : { ...f, productId: ij.inventory[0].product.id }));
+          }
+        }
+        if (cupRes.ok) {
+          const cupJson = await cupRes.json();
+          if (active) setCoupons(cupJson.data?.coupons || []);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const updateOrderStatus = async (orderId, status) => {
     await fetch("/api/admin/orders", {

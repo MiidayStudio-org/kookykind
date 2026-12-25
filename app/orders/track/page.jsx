@@ -41,9 +41,26 @@ function TrackOrderContent() {
   };
 
   useEffect(() => {
-    if (initialOrder) {
-      fetchOrder(initialOrder);
-    }
+    if (!initialOrder) return;
+    let active = true;
+    fetch(`/api/orders/${encodeURIComponent(initialOrder)}`)
+      .then(async (res) => {
+        const json = await res.json();
+        if (!active) return;
+        if (!res.ok) {
+          setError(json?.error?.message || "Order not found");
+          setOrder(null);
+        } else {
+          setError("");
+          setOrder(json.data.order);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [initialOrder]);
 
   const handleSubmit = (e) => {

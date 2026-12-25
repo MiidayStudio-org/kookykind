@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Plus_Jakarta_Sans, Syne } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,9 +31,9 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${plusJakarta.variable} ${syne.variable}`} suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className="bg-[#F5F5F5] text-[#141414] font-sans antialiased selection:bg-[#FF5500] selection:text-white"
+        className="bg-[#FAF8F5] text-[#141414] font-sans antialiased selection:bg-[#6B1214] selection:text-white"
       >
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

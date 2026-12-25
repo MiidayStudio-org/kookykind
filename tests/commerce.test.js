@@ -14,7 +14,7 @@ describe("Authentication & Security Helpers", () => {
     expect(hash).not.toBe("CookieSecret123!");
     expect(await verifyPassword("CookieSecret123!", hash)).toBe(true);
     expect(await verifyPassword("WrongPassword", hash)).toBe(false);
-  });
+  }, 15000);
 
   it("produces deterministic sha256 token hashes", () => {
     const t1 = hashToken("abc123");

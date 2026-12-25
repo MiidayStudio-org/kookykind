@@ -51,9 +51,32 @@ export default function ProductDetailPage({ params }) {
   }, [slug]);
 
   useEffect(() => {
-    loadProduct();
-    refreshCart();
-  }, [loadProduct, refreshCart]);
+    let active = true;
+    (async () => {
+      try {
+        const [prodRes, cartRes] = await Promise.all([
+          fetch(`/api/products/${slug}`),
+          fetch("/api/cart", { cache: "no-store" }).catch(() => null),
+        ]);
+        const prodJson = await prodRes.json();
+        if (!active) return;
+        if (prodRes.ok && prodJson.data?.product) {
+          setProduct(prodJson.data.product);
+          setRelated(prodJson.data.related || []);
+          setSelectedVariantId(prodJson.data.product.variants?.[0]?.id || null);
+        }
+        if (cartRes?.ok) {
+          const cartJson = await cartRes.json();
+          if (active) setCart(cartJson.data);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   const activeVariant =
     product?.variants?.find((v) => v.id === selectedVariantId) || product?.variants?.[0];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
@@ -38,43 +38,45 @@ export default function CheckoutPage() {
     scheduledDeliveryDate: "",
   });
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    try {
-      const [cartRes, meRes] = await Promise.all([
-        fetch("/api/cart", { cache: "no-store" }),
-        fetch("/api/auth/me", { cache: "no-store" }),
-      ]);
-      if (cartRes.ok) {
-        const cj = await cartRes.json();
-        setCart(cj.data);
-      }
-      if (meRes.ok) {
-        const mj = await meRes.json();
-        if (mj.data?.user) {
-          setUser(mj.data.user);
-          setLoyalty(mj.data.loyalty || { pointsBalance: 0 });
-          const defAddr = mj.data.addresses?.[0];
-          setForm((prev) => ({
-            ...prev,
-            shippingName: defAddr?.fullName || mj.data.user.name || "",
-            shippingPhone: defAddr?.phone || mj.data.user.phone || "",
-            shippingLine1: defAddr?.line1 || "",
-            shippingLine2: defAddr?.line2 || "",
-            shippingCity: defAddr?.city || "",
-            shippingState: defAddr?.state || "",
-            shippingPostalCode: defAddr?.postalCode || "",
-          }));
-        }
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    let active = true;
+    (async () => {
+      try {
+        const [cartRes, meRes] = await Promise.all([
+          fetch("/api/cart", { cache: "no-store" }),
+          fetch("/api/auth/me", { cache: "no-store" }),
+        ]);
+        if (!active) return;
+        if (cartRes.ok) {
+          const cj = await cartRes.json();
+          if (active) setCart(cj.data);
+        }
+        if (meRes.ok) {
+          const mj = await meRes.json();
+          if (active && mj.data?.user) {
+            setUser(mj.data.user);
+            setLoyalty(mj.data.loyalty || { pointsBalance: 0 });
+            const defAddr = mj.data.addresses?.[0];
+            setForm((prev) => ({
+              ...prev,
+              shippingName: defAddr?.fullName || mj.data.user.name || "",
+              shippingPhone: defAddr?.phone || mj.data.user.phone || "",
+              shippingLine1: defAddr?.line1 || "",
+              shippingLine2: defAddr?.line2 || "",
+              shippingCity: defAddr?.city || "",
+              shippingState: defAddr?.state || "",
+              shippingPostalCode: defAddr?.postalCode || "",
+            }));
+          }
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const checkPincode = async () => {
     if (!form.shippingPostalCode) return;

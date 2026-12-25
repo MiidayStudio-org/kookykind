@@ -58,8 +58,41 @@ export default function AccountPage() {
   }, [router]);
 
   useEffect(() => {
-    loadAccount();
-  }, [loadAccount]);
+    let active = true;
+    (async () => {
+      try {
+        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        const meJson = await meRes.json();
+        if (!active) return;
+        if (!meJson.data?.user) {
+          router.push("/login");
+          return;
+        }
+        setUser(meJson.data.user);
+        setLoyalty(meJson.data.loyalty || { pointsBalance: 0, lifetimePoints: 0 });
+        setAddresses(meJson.data.addresses || []);
+
+        const [ordRes, wishRes] = await Promise.all([
+          fetch("/api/orders", { cache: "no-store" }),
+          fetch("/api/wishlist", { cache: "no-store" }),
+        ]);
+        if (!active) return;
+        if (ordRes.ok) {
+          const oj = await ordRes.json();
+          if (active) setOrders(oj.data?.orders || []);
+        }
+        if (wishRes.ok) {
+          const wj = await wishRes.json();
+          if (active) setWishlist(wj.data?.items || []);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });

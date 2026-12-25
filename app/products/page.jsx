@@ -17,7 +17,7 @@ function CatalogContent() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [meta, setMeta] = useState({ page: 1, totalPages: 1, total: 0 });
-  const [loading, setLoading] = useState(true);
+  const [loadedQuery, setLoadedQuery] = useState("");
   const [error, setError] = useState("");
   const [cart, setCart] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -29,6 +29,16 @@ function CatalogContent() {
   const [filter, setFilter] = useState(searchParams.get("filter") || "");
   const [page, setPage] = useState(Number(searchParams.get("page") || 1));
 
+  const queryParams = new URLSearchParams();
+  if (q) queryParams.set("q", q);
+  if (category && category !== "all") queryParams.set("category", category);
+  if (sort) queryParams.set("sort", sort);
+  if (filter) queryParams.set("filter", filter);
+  queryParams.set("page", String(page));
+  queryParams.set("limit", "8");
+  const queryString = queryParams.toString();
+  const loading = loadedQuery !== queryString;
+
   const refreshCart = useCallback(async () => {
     const res = await fetch("/api/cart", { cache: "no-store" }).catch(() => null);
     if (res?.ok) {
@@ -38,31 +48,32 @@ function CatalogContent() {
   }, []);
 
   useEffect(() => {
-    refreshCart();
+    let active = true;
+    fetch("/api/cart", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (active && j) setCart(j.data);
+      })
+      .catch(() => {});
     fetch("/api/categories")
       .then((r) => r.json())
-      .then((j) => setCategories(j.data?.categories || []))
+      .then((j) => {
+        if (active) setCategories(j.data?.categories || []);
+      })
       .catch(() => {});
-  }, [refreshCart]);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
-
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (category && category !== "all") params.set("category", category);
-    if (sort) params.set("sort", sort);
-    if (filter) params.set("filter", filter);
-    params.set("page", String(page));
-    params.set("limit", "8");
-
-    fetch(`/api/products?${params.toString()}`)
+    fetch(`/api/products?${queryString}`)
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j?.error?.message || "Failed to load catalog");
         if (active) {
+          setError("");
           setProducts(j.data?.products || []);
           setMeta(j.meta || { page: 1, totalPages: 1, total: 0 });
         }
@@ -71,13 +82,13 @@ function CatalogContent() {
         if (active) setError(err.message);
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setLoadedQuery(queryString);
       });
 
     return () => {
       active = false;
     };
-  }, [q, category, sort, filter, page]);
+  }, [queryString]);
 
   const handleAddToCart = async (product) => {
     const res = await fetch("/api/cart", {

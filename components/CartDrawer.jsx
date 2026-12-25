@@ -3,13 +3,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, Tag } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/format";
+import { useSmoothScroll } from "@/components/SmoothScroll";
 
 export default function CartDrawer({ isOpen, onClose, cart, onRefreshCart }) {
+  const { stopScroll, startScroll } = useSmoothScroll();
   const [couponInput, setCouponInput] = useState("");
   const [couponError, setCouponError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    stopScroll();
+    return () => startScroll();
+  }, [isOpen, stopScroll, startScroll]);
 
   if (!isOpen) return null;
 
@@ -84,7 +92,10 @@ export default function CartDrawer({ isOpen, onClose, cart, onRefreshCart }) {
     <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-[#F5F5F5] h-full p-6 flex flex-col justify-between shadow-2xl z-10 overflow-hidden">
+      <div
+        data-lenis-prevent
+        className="relative w-full max-w-md bg-[#F5F5F5] h-full p-6 flex flex-col justify-between shadow-2xl z-10 overflow-hidden"
+      >
         
         {/* Header */}
         <div className="flex flex-col flex-1 min-h-0">

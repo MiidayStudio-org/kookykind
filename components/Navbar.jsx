@@ -19,7 +19,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F5F5F5]/90 backdrop-blur-md border-b border-[#141414]/5">
+    <header className="sticky top-0 z-40 w-full bg-[#FAF8F5]/95 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
         
         {/* Left: Brand Wordmark */}
@@ -33,9 +33,9 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
         <nav className="hidden md:flex items-center gap-8 text-xs font-semibold text-[#141414]/75">
           <Link href="/products" className="hover:text-[#141414] transition-colors">Flavors</Link>
           <Link href="/box-builder" className="hover:text-[#141414] transition-colors">Box Builder</Link>
-          <a href="/#about" className="hover:text-[#141414] transition-colors">About</a>
+          <Link href="/#about" className="hover:text-[#141414] transition-colors">About</Link>
           <Link href="/orders/track" className="hover:text-[#141414] transition-colors">Track Order</Link>
-          <a href="/#journal" className="hover:text-[#141414] transition-colors">Journal</a>
+          <Link href="/#journal" className="hover:text-[#141414] transition-colors">Journal</Link>
         </nav>
 
         {/* Right: Search, Account, Cart & Circular Menu Button */}
@@ -59,7 +59,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search cookies"
-              className="w-9 h-9 rounded-full bg-white hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#EFECE6] hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -68,7 +68,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
           <Link
             href="/account"
             aria-label="Account"
-            className="w-9 h-9 rounded-full bg-white hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors shadow-2xs"
+            className="w-9 h-9 rounded-full bg-[#EFECE6] hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors"
           >
             <User className="w-4 h-4" />
           </Link>
@@ -77,7 +77,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
             type="button"
             onClick={onOpenCart}
             aria-label="Open cart"
-            className="relative w-9 h-9 rounded-full bg-white hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+            className="relative w-9 h-9 rounded-full bg-[#EFECE6] hover:bg-[#141414] hover:text-white text-[#141414] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (
