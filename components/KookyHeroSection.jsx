@@ -508,7 +508,7 @@ export default function KookyHeroSection() {
 
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#6B1214] hover:bg-[#84181B] text-white text-xs font-bold transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-sm bg-[#6B1214] hover:bg-[#84181B] text-white text-xs font-bold transition-colors shadow-lg"
             >
               <span>Shop Cookies</span>
               <ArrowRight className="w-3.5 h-3.5" />

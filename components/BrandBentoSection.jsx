@@ -144,7 +144,7 @@ export default function BrandBentoSection() {
                 >
                   KOOKY KIND
                 </span>
-                <span className="px-4 py-1.5 rounded-full bg-[#FAF8F5] text-[#211011] text-xs font-serif italic font-semibold shadow-lg">
+                <span className="px-4 py-1.5 rounded-sm bg-[#FAF8F5] text-[#211011] text-xs font-serif italic font-semibold shadow-lg">
                   Warm out of the oven.
                 </span>
               </div>
@@ -171,7 +171,7 @@ export default function BrandBentoSection() {
               <div className="absolute inset-0 bg-gradient-to-b from-[#211011]/35 via-transparent to-[#211011]/90 pointer-events-none" />
 
               <div className="relative z-10 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-[#FAF8F5]/90 text-[#211011] text-[10px] font-bold uppercase tracking-[0.16em]">
+                <span className="px-3 py-1 rounded-sm bg-[#FAF8F5]/90 text-[#211011] text-[10px] font-bold uppercase tracking-[0.16em]">
                   Custom Boxes
                 </span>
                 <span className="w-8 h-8 rounded-full bg-[#FAF8F5]/20 backdrop-blur-sm border border-[#FAF8F5]/30 text-[#FAF8F5] flex items-center justify-center group-hover:bg-[#6B1214] group-hover:border-[#6B1214] transition-colors">
@@ -184,7 +184,7 @@ export default function BrandBentoSection() {
                   {["4-Pack", "6-Pack", "9-Pack", "12-Pack"].map((pack) => (
                     <span
                       key={pack}
-                      className="px-2.5 py-1 rounded-full bg-[#FAF8F5]/15 backdrop-blur-sm border border-[#FAF8F5]/20"
+                      className="px-2.5 py-1 rounded-sm bg-[#FAF8F5]/15 backdrop-blur-sm border border-[#FAF8F5]/20"
                     >
                       {pack}
                     </span>
@@ -221,7 +221,7 @@ export default function BrandBentoSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#211011]/85 via-[#211011]/20 to-transparent pointer-events-none" />
 
                 <div className="relative z-10 self-end">
-                  <span className="px-2.5 py-1 rounded-full bg-[#FAF8F5]/90 text-[#6B1214] text-[9px] font-extrabold uppercase tracking-[0.14em]">
+                  <span className="px-2.5 py-1 rounded-sm bg-[#FAF8F5]/90 text-[#6B1214] text-[9px] font-extrabold uppercase tracking-[0.14em]">
                     Est. 2021
                   </span>
                 </div>
@@ -302,7 +302,7 @@ export default function BrandBentoSection() {
                 <div className="absolute inset-0 bg-[#211011]/30 pointer-events-none" />
 
                 <div className="relative z-10 m-auto text-center space-y-1.5">
-                  <span className="inline-block px-4 py-1.5 rounded-full bg-[#FAF8F5] text-[#6B1214] text-[10px] font-extrabold uppercase tracking-[0.2em] shadow-md">
+                  <span className="inline-block px-4 py-1.5 rounded-sm bg-[#FAF8F5] text-[#6B1214] text-[10px] font-extrabold uppercase tracking-[0.2em] shadow-md">
                     Real Dark Chocolate
                   </span>
                 </div>
@@ -333,7 +333,7 @@ export default function BrandBentoSection() {
                       482 Broome St, NY
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-[#FAF8F5] text-[#211011] text-[10px] font-bold whitespace-nowrap">
+                  <span className="px-3 py-1 rounded-sm bg-[#FAF8F5] text-[#211011] text-[10px] font-bold whitespace-nowrap">
                     Open Daily
                   </span>
                 </div>

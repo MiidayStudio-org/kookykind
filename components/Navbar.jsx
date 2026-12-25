@@ -41,7 +41,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
         {/* Right: Search, Account, Cart & Circular Menu Button */}
         <div className="flex items-center gap-2.5">
           {searchOpen ? (
-            <form onSubmit={handleSearchSubmit} className="flex items-center bg-white rounded-full px-3 py-1.5 border border-[#141414]/10 shadow-xs">
+            <form onSubmit={handleSearchSubmit} className="flex items-center bg-white rounded-md px-3 py-1.5 border border-[#141414]/15 shadow-xs">
               <input
                 type="text"
                 autoFocus
@@ -81,7 +81,7 @@ export default function Navbar({ cartCount = 0, onOpenCart }) {
           >
             <ShoppingBag className="w-4 h-4" />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FF5500] text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#6B1214] text-white text-[10px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}

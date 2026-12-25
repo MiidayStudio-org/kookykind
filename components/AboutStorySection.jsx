@@ -256,9 +256,8 @@ export default function AboutStorySection() {
             {MANIFESTO_WORDS.map((word, idx) => (
               <span
                 key={idx}
-                className={`aw-manifesto-word inline-block mr-[0.25em] will-change-[opacity] ${
-                  word.accent ? "text-[#6B1214]" : "text-[#141414]"
-                } ${word.italic ? "font-serif italic font-normal tracking-[-0.01em]" : ""}`}
+                className={`aw-manifesto-word inline-block mr-[0.25em] will-change-[opacity] ${word.accent ? "text-[#6B1214]" : "text-[#141414]"
+                  } ${word.italic ? "font-serif italic font-normal tracking-[-0.01em]" : ""}`}
               >
                 {word.text}
               </span>
@@ -268,7 +267,7 @@ export default function AboutStorySection() {
 
         {/* 3. ASYMMETRIC MAGAZINE PHOTO SPREAD + STATS LEDGER */}
         <div className="aw-spread grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          
+
           {/* Left 7 Cols: Wide Hero Editorial Photo + Figure Caption */}
           <figure className="lg:col-span-7 space-y-3.5">
             <div className="aw-spread-card relative aspect-[16/11] w-full rounded-[24px] overflow-hidden bg-[#141414] shadow-[0_28px_65px_-24px_rgba(20,20,20,0.28)]">
@@ -282,7 +281,7 @@ export default function AboutStorySection() {
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/40 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-sm text-[10px] font-bold uppercase tracking-[0.18em] text-[#6B1214]">
+              <div className="absolute top-5 left-5 px-3 py-1.5 rounded-sm bg-[#FAF8F5]/92 backdrop-blur-sm text-[10px] font-bold uppercase tracking-[0.18em] text-[#6B1214]">
                 Rested 48 Hours
               </div>
             </div>
@@ -338,14 +337,14 @@ export default function AboutStorySection() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#6B1214] hover:bg-[#84181B] text-white text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#6B1214] hover:bg-[#84181B] text-white text-xs sm:text-sm font-bold transition-colors"
               >
                 <span>Shop cookies</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/box-builder"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#EFECE6] hover:bg-[#141414] hover:text-white text-[#141414] text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-sm bg-[#EFECE6] hover:bg-[#141414] hover:text-white text-[#141414] text-xs sm:text-sm font-bold transition-colors"
               >
                 <span>Build a box</span>
               </Link>

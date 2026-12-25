@@ -109,7 +109,7 @@ export default function KookyFooter({ topBg = "bg-[#FAF8F5]" }) {
 
               <form
                 onSubmit={handleSubscribe}
-                className="flex items-center gap-2 max-w-md bg-white/[0.06] border border-white/15 focus-within:border-white/40 rounded-full p-1.5 transition-colors"
+                className="flex items-center gap-2 max-w-md bg-white/[0.06] border border-white/15 focus-within:border-white/40 rounded-md p-1.5 transition-colors"
               >
                 <input
                   type="email"
@@ -125,7 +125,7 @@ export default function KookyFooter({ topBg = "bg-[#FAF8F5]" }) {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="px-5 py-2.5 rounded-full bg-[#6B1214] hover:bg-[#84181B] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors flex-shrink-0 cursor-pointer"
+                  className="px-5 py-2.5 rounded-sm bg-[#6B1214] hover:bg-[#84181B] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors flex-shrink-0 cursor-pointer"
                 >
                   {status === "done" ? (
                     <>

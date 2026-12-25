@@ -232,10 +232,10 @@ export default function BestSellersSection() {
               type="button"
               onClick={() => setActiveIdx(idx)}
               aria-label={`Read testimonial from ${t.author}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+              className={`h-1 rounded-none transition-all cursor-pointer ${
                 idx === activeIdx
-                  ? "w-6 bg-[#6B1214]"
-                  : "w-1.5 bg-[#141414]/20 hover:bg-[#141414]/45"
+                  ? "w-7 bg-[#6B1214]"
+                  : "w-2 bg-[#141414]/20 hover:bg-[#141414]/45"
               }`}
             />
           ))}
